@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ec">
+  <meta name="description" content="Noel & Ellona Wedding — Find your seat">
+  <title>Noel & Ellona | Find Your Seat</title>
+
+  <style>
+    :root {
+      --paper: #f7f3ec;
+      --ink: #302d29;
+      --muted: #777166;
+      --line: #d8d1c5;
+      --gold: #b59b68;
+      --green: #187a4b;
+      --green-light: #d9f0df;
+      --seat: #526780;
+      --seat-dark: #34475e;
+      --table: #edf0a9;
+      --table-stroke: #b7b77a;
+      --white: #fff;
+      --shadow: 0 12px 35px rgba(40, 34, 25, .08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 350;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+
+    .page {
+      max-width: 880px;
+      margin: auto;
+      padding: 22px 18px 38px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 10px 0 24px;
+    }
+.names {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: .19em;
+      font-size: clamp(17px, 3vw, 24px);
+      margin: 5px 0 8px;
+    }
+
+    .date {
+      letter-spacing: .23em;
+      color: #847d72;
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 8vw, 60px);
+      font-weight: 400;
+      margin: 28px 0 10px;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 4vw, 22px);
+      margin: 0;
+      color: #4d4944;
+    }
+
+    .search-panel {
+      max-width: 690px;
+      margin: 0 auto 18px;
+    }
+
+    .search-label {
+      display: block;
+      margin: 0 0 7px;
+      font-size: 17px;
+    }
+
+    .search-wrap { position: relative; }
+
+    .search-input {
+      width: 100%;
+      border: 1px solid #bdb9aa;
+      background: white;
+      border-radius: 19px;
+      padding: 17px 18px;
+      font-size: 18px;
+      outline: none;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .02);
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px #b59b6825;
+    }
+
+    .suggestions {
+      position: absolute;
+      z-index: 5;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: none;
+      max-height: 270px;
+      overflow-y: auto;
+    }
+
+    .suggestions.open { display: block; }
+
+    .suggestion {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      border-bottom: 1px solid #eee;
+      background: white;
+      padding: 12px 15px;
+      color: var(--ink);
+    }
+
+    .suggestion:hover, .suggestion:focus {
+      background: #f5f0e7;
+    }
+
+    .hint {
+      margin: 10px 0;
+      color: #847d72;
+      font-size: 15px;
+    }
+
+    .result {
+      display: none;
+      margin: 20px 0 18px;
+      background: white;
+      border: 1px solid #e1dcd3;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .result.show { display: block; }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: .22em;
+      color: #8b8273;
+      text-transform: uppercase;
+    }
+
+    .guest-name {
+      font-family: Georgia, serif;
+      font-size: clamp(23px, 5vw, 34px);
+      font-weight: 400;
+      margin: 11px 0 18px;
+    }
+
+    .assignment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .assign-box {
+      background: var(--paper);
+      border-radius: 14px;
+      padding: 15px 10px;
+    }
+
+    .assign-box small {
+      display: block;
+      letter-spacing: .1em;
+      color: #777;
+      margin-bottom: 5px;
+    }
+
+    .assign-box strong {
+      font-size: 23px;
+      font-weight: 450;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin: 17px 0 2px;
+    }
+
+    .btn {
+      border: 1px solid #c4beaf;
+      border-radius: 13px;
+      background: #fff;
+      color: var(--ink);
+      padding: 11px 15px;
+      min-height: 44px;
+    }
+
+    .btn:hover, .btn:focus-visible {
+      background: #f5f0e7;
+      border-color: var(--gold);
+    }
+
+    .btn.primary {
+      background: #33302b;
+      color: white;
+      border-color: #33302b;
+    }
+
+    .btn.small { padding: 8px 12px; min-width: 44px; }
+
+    .map-card {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow: var(--shadow);
+      margin-top: 15px;
+    }
+
+    .map-tools {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 3px 0 12px;
+    }
+
+    .map-viewport {
+      width: 100%;
+      height: min(72vh, 680px);
+      min-height: 380px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #faf9f5;
+      position: relative;
+      touch-action: none;
+      border: 1px solid #eee9df;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .map-hint {
+      text-align: center;
+      color: #847d72;
+      font-size: 14px;
+      margin: 12px 4px 6px;
+    }
+
+    .table-info {
+      display: none;
+      text-align: left;
+      margin: 12px 3px 4px;
+      border: 1px solid #e5dfd4;
+      background: #faf8f3;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .table-info.show { display: block; }
+
+    .table-info h3 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      margin: 0 0 9px;
+      font-size: 22px;
+    }
+
+    .guest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 12px;
+      font-size: 14px;
+    }
+
+    .guest-grid div {
+      padding: 4px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .footer {
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      color: #70685d;
+      padding: 24px 0 4px;
+    }
+
+    .seat-popup {
+      position: fixed;
+      inset: 0;
+      background: #201d1a66;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .seat-popup.show { display: flex; }
+
+    .popup-card {
+      background: var(--paper);
+      border: 1px solid #d7c9a7;
+      border-radius: 20px;
+      max-width: 360px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 60px #0003;
+    }
+
+    .popup-card h2 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      margin: 8px 0 15px;
+      font-size: 27px;
+    }
+
+    .popup-card .close {
+      float: right;
+      border: 0;
+      background: transparent;
+      font-size: 25px;
+      line-height: 1;
+      color: #777;
+    }
+
+    .popup-assignment {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .popup-assignment div {
+      background: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      min-width: 110px;
+    }
+
+    .popup-assignment small {
+      display: block;
+      color: #827a6f;
+      margin-bottom: 5px;
+    }
+
+    .popup-assignment strong { font-size: 21px; }
+
+    .no-results { padding: 14px; color: #777; }
+
+    /* Seating chart styles */
+    .map-svg text {
+      font-family: Georgia, "Times New Roman", serif;
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .area-label { font-weight: bold; }
+
+    .table-shape {
+      fill: var(--table);
+      stroke: var(--table-stroke);
+      stroke-width: 2;
+    }
+
+    .table-shape.selected {
+      stroke: var(--green);
+      stroke-width: 7;
+      filter: drop-shadow(0 0 4px #187a4b35);
+    }
+
+    .table-hit { fill: transparent; cursor: pointer; }
+    .table-title { font-size: 24px; font-weight: bold; }
+    .table-count { font-size: 15px; }
+
+    .seat { cursor: pointer; }
+
+    .seat rect {
+      fill: var(--seat);
+      stroke: var(--seat-dark);
+      stroke-width: 1.5;
+      filter: drop-shadow(0 2px 1px #0002);
+    }
+
+    .seat text {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      fill: #fff;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .seat.selected rect {
+      fill: var(--green);
+      stroke: #0e633a;
+      stroke-width: 4;
+      filter: drop-shadow(0 0 5px #187a4b75);
+    }
+
+    .seat.searched rect {
+      fill: #19804d;
+      stroke: #0c6138;
+      stroke-width: 4;
+    }
+
+    .seat.vacant rect { fill: #a9a59b; }
+
+    .seat:focus rect {
+      stroke: #d3aa58;
+      stroke-width: 4;
+    }
+
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #797267;
+      margin: 8px 0;
+    }
+
+    .legend span { display: flex; align-items: center; gap: 6px; }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      background: var(--seat);
+    }
+
+    .dot.green { background: var(--green); }
+
+    /* ===== Search -> result flow ===== */
+    .search-panel.is-hidden { display: none; }
+    .map-card { display: none; }
+    .map-card.show { display: block; }
+    .map-title {
+      font-family: Georgia, serif; font-weight: 400; font-size: 22px;
+      text-align: center; margin: 4px 0 10px;
+    }
+    .assign-box { font: inherit; color: inherit; border: 1px solid transparent; width: 100%; min-height: 44px; }
+    .assign-box.tap { cursor: pointer; border-color: #e1dcd3; touch-action: manipulation; }
+    .assign-box.tap:hover, .assign-box.tap:focus-visible { border-color: var(--gold); background: #f1ebdf; }
+    .assign-box.tap:active { transform: scale(.98); }
+    .table-card { max-height: 82vh; max-height: 82dvh; overflow-y: auto; text-align: left; }
+    .table-card h2 { text-align: center; }
+    .table-card .eyebrow { text-align: center; }
+    .table-guest-list div {
+      display: flex; gap: 10px; padding: 9px 2px; border-bottom: 1px solid #e8e2d6;
+      overflow-wrap: anywhere;
+    }
+    .table-guest-list b { font-weight: 450; min-width: 3.4em; color: #7a7266; }
+    .table-guest-list div.mine { background: var(--green-light); border-radius: 8px; padding-left: 8px; }
+    .table-guest-list div.empty { color: #8b8478; }
+    .dot.gold { background: var(--gold); }
+
+    @media (max-width: 520px) {
+      .page { padding: 13px 12px 28px; }
+      .hero { padding-top: 5px; }
+.hero h1 { margin-top: 20px; }
+      .result { padding: 17px 13px; }
+      .map-card { padding: 9px; }
+      .map-viewport { height: 65vh; min-height: 350px; }
+      .btn { padding: 10px 12px; }
+      .guest-grid { grid-template-columns: 1fr; }
+      .footer { font-size: 19px; }
+    }
+
+    /* ===== Mobile / touch optimisation ===== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    @supports (overflow: clip) { html, body { overflow-x: clip; } }
+
+    body { font-size: 16px; line-height: 1.5; }
+    img, svg, video, iframe, canvas, embed, object { max-width: 100%; }
+
+    .page {
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+      padding-bottom: max(38px, env(safe-area-inset-bottom));
+    }
+
+    /* Body text never below 16px */
+    .date, .hint, .map-hint, .guest-grid, .legend, .assign-box small,
+    .popup-assignment small, .no-results, .search-label { font-size: 16px; }
+    .eyebrow { font-size: 16px; letter-spacing: .14em; }
+
+    /* Touch targets of at least 44 x 44 px */
+    .btn { min-height: 44px; font-size: 16px; }
+    .btn.small { min-width: 44px; min-height: 44px; }
+    .search-input { min-height: 56px; font-size: 18px; }
+    .suggestion { min-height: 48px; font-size: 16px; overflow-wrap: anywhere; }
+    .popup-card .close {
+      width: 44px; height: 44px; margin: -10px -10px 0 0;
+      display: grid; place-items: center;
+    }
+
+    /* Long names must wrap instead of causing sideways scrolling */
+    .guest-name, .guest-grid div, .popup-card h2, .suggestion,
+    .table-info h3 { overflow-wrap: anywhere; }
+
+    .map-viewport { cursor: grab; -webkit-tap-highlight-color: transparent; }
+    .map-viewport:active { cursor: grabbing; }
+
+    /* Seat plan details */
+    .seat.couple:not(.selected) rect { fill: #b8326a; stroke: #8c2150; }
+    .seat-ring {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 4;
+      pointer-events: none;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: seatPulse 1.4s ease-in-out infinite;
+    }
+    @keyframes seatPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .35; transform: scale(1.18); }
+    }
+    .dot.gold { background: var(--table); border: 3px solid var(--green); }
+    @media (prefers-reduced-motion: reduce) { .seat-ring { animation: none; } }
+
+
+    /* ===== Combined result + map card ===== */
+    .result .map-card {
+      display: block;
+      background: none; border: 0; box-shadow: none; border-radius: 0;
+      padding: 0; margin: 22px 0 0;
+    }
+    .result .map-title { margin-top: 0; }
+    .result .map-tools { flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .result .action-row { margin: 14px 0 0; }
+    .table-shape.selected { stroke: var(--table-stroke); stroke-width: 2; filter: none; }
+    .table-outline {
+      fill: rgba(24, 122, 75, .06);
+      stroke: var(--green);
+      stroke-width: 5;
+      pointer-events: none;
+    }
+    @media (max-width: 520px) {
+      .result { padding: 18px 12px; }
+      .result .btn { padding: 10px 12px; }
+      .result .action-row .btn { flex: 0 1 auto; }
+    }
+    @media (max-width: 520px) {
+      .map-viewport { height: 68vh; height: 68dvh; min-height: 360px; }
+      .action-row .btn { flex: 1 1 100%; }
+      .map-tools { gap: 10px; }
+      .assign-box strong { font-size: 21px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="names">NOEL &amp; ELLONA</div>
+      <div class="date">17.12.2026</div>
+      <h1>Find Your Seat</h1>
+      <p id="heroTagline">We’re so glad you’re celebrating with us.</p>
+    </header>
+
+    <section class="search-panel" id="searchPanel" aria-label="Guest seat search">
+      <label class="search-label" for="guestSearch">Enter your name</label>
+      <div class="search-wrap">
+        <input
+          class="search-input"
+          id="guestSearch"
+          type="search"
+          placeholder="Search your name…"
+          autocomplete="off"
+          aria-autocomplete="list"
+          aria-expanded="false"
+        >
+        <div class="suggestions" id="suggestions" role="listbox"></div>
+      </div>
+      <p class="hint">Start typing to find your seating assignment.</p>
+    </section>
+
+    <section class="result" id="result">
+      <div class="eyebrow">Welcome to our wedding</div>
+      <h2 class="guest-name" id="resultName"></h2>
+      <div class="assignment">
+        <button type="button" class="assign-box tap" id="resultTableBtn" aria-label="Show my table on the map">
+          <small id="resultTableLabel">TABLE</small>
+          <strong id="resultTable"></strong>
+        </button>
+        <button type="button" class="assign-box tap" id="resultSeatBtn" aria-label="Show my seat on the map">
+          <small>SEAT</small>
+          <strong id="resultSeat"></strong>
+        </button>
+      </div>
+
+      <div class="map-card" id="mapCard" aria-label="Floor plan map">
+        <h2 class="map-title">Floor Plan Map</h2>
+        <div class="map-tools">
+          <button class="btn primary" id="showOnMapButton">My table</button>
+          <button class="btn" id="resetMapButton">Full layout</button>
+          <button class="btn small" id="zoomInButton" aria-label="Zoom in">+</button>
+          <button class="btn small" id="zoomOutButton" aria-label="Zoom out">−</button>
+        </div>
+
+        <div class="map-viewport" id="mapViewport">
+          <svg
+            class="map-svg"
+            id="seatingMap"
+            viewBox="0 0 1076 976"
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label="Interactive wedding seating chart"
+          ></svg>
+        </div>
+
+        <div class="legend">
+          <span><i class="dot"></i> Guest seat</span>
+          <span><i class="dot green"></i> Your seat</span>
+          <span><i class="dot gold"></i> Selected table</span>
+        </div>
+
+        <p class="map-hint">Tap a table to zoom in and see its guests.</p>
+
+        <div class="action-row">
+          <button class="btn" id="clearSearchButton">Search another guest</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">With love, NJ &amp; Jen</footer>
+  </main>
+
+  <div class="seat-popup" id="tablePopup" role="dialog" aria-modal="true" aria-labelledby="tablePopupTitle">
+    <div class="popup-card table-card">
+      <button class="close" id="closeTablePopupButton" aria-label="Close">&times;</button>
+      <div class="eyebrow">Table information</div>
+      <h2 id="tablePopupTitle"></h2>
+      <div class="table-guest-list" id="tablePopupList"></div>
+    </div>
+  </div>
+
+  <div class="seat-popup" id="seatPopup" role="dialog" aria-modal="true" aria-labelledby="popupName">
+    <div class="popup-card">
+      <button class="close" id="closePopupButton" aria-label="Close">&times;</button>
+      <div class="eyebrow">Seat information</div>
+      <h2 id="popupName"></h2>
+      <div class="popup-assignment">
+        <div>
+          <small>TABLE</small>
+          <strong id="popupTable"></strong>
+        </div>
+        <div>
+          <small>SEAT</small>
+          <strong id="popupSeat"></strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*
+      EDIT YOUR GUEST LIST HERE.
+
+      Each guest needs:
+        name: guest's full name
+        table: table number/name
+        seat: seat number
+
+      The guest list below contains the provided seating assignments.
+    */
+    const guests = [
+      // VIP Table 1
+      { name: "Laura Moises", table: 1, seat: 1 },
+      { name: "Ernesto Salimbay", table: 1, seat: 2 },
+      { name: "Jicel Salimbay", table: 1, seat: 3 },
+      { name: "Bride", table: 1, seat: 4 },
+      { name: "Groom", table: 1, seat: 5 },
+      { name: "Lolita Escobar", table: 1, seat: 6 },
+      { name: "Noel Escobar", table: 1, seat: 7 },
+      { name: "Adelaida Escobar", table: 1, seat: 8 },
+      { name: "Mars Escobar", table: 1, seat: 9 },
+      { name: "Marvin Escobar", table: 1, seat: 10 },
+      { name: "Jannie Escobar", table: 1, seat: 11 },
+      { name: "Joash Paunil", table: 1, seat: 12 },
+      { name: "Ma. Liza Castillo", table: 1, seat: 13 },
+      { name: "Ruperto Villola", table: 1, seat: 14 },
+
+      // VIP Table 2
+      { name: "Mar Escobar", table: 2, seat: 1 },
+      { name: "Mike Escobar", table: 2, seat: 2 },
+      { name: "Benjamin Escobar Jr.", table: 2, seat: 3 },
+      { name: "Mike Lim", table: 2, seat: 4 },
+      { name: "Marifi Morillo", table: 2, seat: 5 },
+      { name: "Marivic Marty", table: 2, seat: 6 },
+      { name: "Virna Laine Lim", table: 2, seat: 7 },
+      { name: "Mikayla Faith Lim", table: 2, seat: 8 },
+      { name: "Marilou Juntila", table: 2, seat: 9 },
+      { name: "Lorena Joson", table: 2, seat: 10 },
+
+      // VIP Table 3
+      { name: "Aniceta Suarez", table: 3, seat: 1 },
+      { name: "Jovita Tariga", table: 3, seat: 2 },
+      { name: "Gertrudes Villanueva", table: 3, seat: 3 },
+      { name: "Josefina Salimbay", table: 3, seat: 4 },
+      { name: "Eijell Rayne Salimbay", table: 3, seat: 5 },
+      { name: "Roma Salimbay", table: 3, seat: 6 },
+      { name: "Yoliesa Sebastian", table: 3, seat: 7 },
+      { name: "Kaycee Viloria", table: 3, seat: 8 },
+      { name: "Ejay Salimbay", table: 3, seat: 9 },
+      { name: "Laurito Salimbay", table: 3, seat: 10 },
+
+      // Table 4
+      { name: "Monica Mancilla", table: 4, seat: 1 },
+      { name: "Calliah Mady Mancilla", table: 4, seat: 2 },
+      { name: "Calix Mavy Mancilla", table: 4, seat: 3 },
+      { name: "Lenar Mancilla", table: 4, seat: 4 },
+      { name: "Dianne Kay Angelo Escobar", table: 4, seat: 5 },
+      { name: "Alec Angelo Escobar", table: 4, seat: 6 },
+      { name: "Rogel Benj Escobar", table: 4, seat: 7 },
+      { name: "Marianne Faith Escobar", table: 4, seat: 8 },
+      { name: "Gian Carla Aranas", table: 4, seat: 9 },
+      { name: "Zeke Rozen Aranas", table: 4, seat: 10 },
+      { name: "John Paul Aranas", table: 4, seat: 11 },
+      { name: "Jan Marvin Escobar", table: 4, seat: 12 },
+      { name: "Joshua Borilla", table: 4, seat: 13 },
+      // Table 4, Seat 14 is intentionally left vacant.
+
+      // Table 5
+      { name: "Apple Jane Suarez", table: 5, seat: 1 },
+      { name: "Adiel Joziah Suarez", table: 5, seat: 2 },
+      { name: "Lezel Morante", table: 5, seat: 3 },
+      { name: "Kristin Feb Macaraig", table: 5, seat: 4 },
+      { name: "Zaen Alab Macaraig", table: 5, seat: 5 },
+      { name: "Tad Macaraig", table: 5, seat: 6 },
+      { name: "Mark De Guzman", table: 5, seat: 7 },
+      { name: "Sherie De Guzman", table: 5, seat: 8 },
+      { name: "Arianne Marie Suarez", table: 5, seat: 9 },
+      { name: "Ayesha Jasher Bagatsolon", table: 5, seat: 10 },
+      { name: "Aizzley Charm Bagatsolon", table: 5, seat: 11 },
+      { name: "Alwyn Bagatsolon", table: 5, seat: 12 },
+      { name: "Arwenjay Suarez", table: 5, seat: 13 },
+      { name: "Irish Ann Suarez", table: 5, seat: 14 },
+
+      // Table 6
+      { name: "Noelithz Escobar", table: 6, seat: 1 },
+      { name: "Xyza Nhyl", table: 6, seat: 2 },
+      { name: "Renzo Viloria", table: 6, seat: 3 },
+      { name: "Jeric Javier", table: 6, seat: 4 },
+      { name: "Danny Ang", table: 6, seat: 5 },
+      { name: "NL Son Escobar", table: 6, seat: 6 },
+      { name: "Daisy Lou Gatchalian", table: 6, seat: 7 },
+      { name: "Miracle Napat", table: 6, seat: 8 },
+      { name: "NL Babes Escobar", table: 6, seat: 9 },
+      { name: "Deborah Mae Buenafe", table: 6, seat: 10 },
+
+      // Table 7
+      { name: "Princess Alumisin", table: 7, seat: 1 },
+      { name: "Glaze Lyne Abonalla", table: 7, seat: 2 },
+      { name: "Sheena Jao", table: 7, seat: 3 },
+      { name: "Rowel Mark Joy Jao", table: 7, seat: 4 },
+      { name: "Van Lachica", table: 7, seat: 5 },
+      { name: "Chie Relosa", table: 7, seat: 6 },
+      { name: "Marx Delotindo", table: 7, seat: 7 },
+      { name: "Genevieve Santos", table: 7, seat: 8 },
+      { name: "Leon Escobar", table: 7, seat: 9 },
+      { name: "Lester Santos", table: 7, seat: 10 }
+    ];
+
+    // Seat plan reconstructed from the floor-plan image.
+    // All coordinates below are in the image's own pixel space (1076 x 976).
+    const MAP = { w: 1076, h: 976 };
+    const SEAT_W = 38;
+    const SEAT_H = 34;
+
+    // Seat numbers follow the plan. VIP Tables 2 and 3 show "9" twice in the image
+    // (top and top-left); the top seat is numbered 5 so every seat 1-10 exists once.
+    const tableLayout = [
+      { table: 1, label: "VIP Table 1", cx: 500, cy: 704, w: 385, h: 74, capacity: 14, rotate: 0, fs: 26,
+        seats: [
+          ...[9, 10, 11, 12, 13, 14].map((n, i) => ({ n, x: 363 + i * 55, y: 659 })),
+          ...[8, 7, 6, 5, 4, 3, 2, 1].map((n, i) => ({ n, x: 350 + i * 43, y: 749 }))
+        ] },
+      { table: 2, label: "VIP Table 2", cx: 237, cy: 555, w: 84, h: 196, capacity: 10, rotate: -90, fs: 20,
+        seats: [
+          ...[1, 2, 3, 4].map((n, i) => ({ n, x: 288, y: [497, 536, 576, 615][i] })),
+          ...[9, 8, 7, 6].map((n, i) => ({ n, x: 186, y: [496, 535, 575, 614][i] })),
+          { n: 5, x: 237, y: 449 }, { n: 10, x: 237, y: 661 }
+        ] },
+      { table: 3, label: "VIP Table 3", cx: 759, cy: 555, w: 84, h: 196, capacity: 10, rotate: 90, fs: 20,
+        seats: [
+          ...[1, 2, 3, 4].map((n, i) => ({ n, x: 810, y: [496, 536, 575, 615][i] })),
+          ...[9, 8, 7, 6].map((n, i) => ({ n, x: 708, y: [496, 535, 575, 614][i] })),
+          { n: 5, x: 759, y: 449 }, { n: 10, x: 759, y: 661 }
+        ] },
+      { table: 4, label: "Table 4", cx: 83, cy: 428, w: 87, h: 276, capacity: 14, rotate: -90, fs: 28,
+        seats: [
+          ...[1, 2, 3, 4, 5, 6].map((n, i) => ({ n, x: 135, y: [329, 368, 408, 448, 488, 527][i] })),
+          ...[7, 8, 9, 10, 11, 12].map((n, i) => ({ n, x: 32, y: [329, 368, 408, 447, 487, 526][i] })),
+          { n: 13, x: 85, y: 282 }, { n: 14, x: 83, y: 574 }
+        ] },
+      { table: 5, label: "Table 5", cx: 920, cy: 421, w: 85, h: 276, capacity: 14, rotate: 90, fs: 28,
+        seats: [
+          ...[1, 2, 3, 4, 5, 6].map((n, i) => ({ n, x: 970, y: [321, 361, 401, 441, 480, 520][i] })),
+          ...[7, 8, 9, 10, 11, 12].map((n, i) => ({ n, x: 868, y: [322, 361, 401, 441, 481, 520][i] })),
+          { n: 13, x: 919, y: 275 }, { n: 14, x: 919, y: 567 }
+        ] },
+      { table: 6, label: "Table 6", cx: 244, cy: 295, w: 87, h: 197, capacity: 10, rotate: -90, fs: 26,
+        seats: [
+          ...[1, 2, 3, 4].map((n, i) => ({ n, x: 296, y: [237, 276, 316, 355][i] })),
+          ...[5, 6, 7, 8].map((n, i) => ({ n, x: 192, y: [237, 276, 315, 355][i] })),
+          { n: 9, x: 244, y: 189 }, { n: 10, x: 243, y: 403 }
+        ] },
+      { table: 7, label: "Table 7", cx: 759, cy: 295, w: 85, h: 197, capacity: 10, rotate: 90, fs: 26,
+        seats: [
+          ...[1, 2, 3, 4].map((n, i) => ({ n, x: 810, y: [237, 276, 316, 355][i] })),
+          ...[5, 6, 7, 8].map((n, i) => ({ n, x: 708, y: [237, 276, 315, 355][i] })),
+          { n: 9, x: 759, y: 189 }, { n: 10, x: 759, y: 403 }
+        ] }
+    ];
+
+    // The bride and groom seats on VIP Table 1 get special labels, as in the plan.
+    const seatTags = { "1-4": "BR", "1-5": "GR" };
+
+    const svg = document.getElementById("seatingMap");
+    const mapViewport = document.getElementById("mapViewport");
+    const searchInput = document.getElementById("guestSearch");
+    const suggestionsBox = document.getElementById("suggestions");
+    const resultPanel = document.getElementById("result");
+    const searchPanel = document.getElementById("searchPanel");
+    const mapCard = document.getElementById("mapCard");
+    const heroTagline = document.getElementById("heroTagline");
+    const tablePopup = document.getElementById("tablePopup");
+    const seatPopup = document.getElementById("seatPopup");
+
+    let selectedGuest = null;
+    let selectedTable = null;
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function createSvgElement(tag, attributes = {}) {
+      const element = document.createElementNS(SVG_NS, tag);
+      Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, value));
+      return element;
+    }
+
+    function getGuestsAtTable(tableNumber) {
+      return guests
+        .filter(guest => Number(guest.table) === Number(tableNumber))
+        .sort((a, b) => Number(a.seat) - Number(b.seat));
+    }
+
+    /* ---------- Camera (viewBox based pan / zoom / focus) ---------- */
+    const cam = { cx: MAP.w / 2, cy: MAP.h / 2, vw: MAP.w, full: true };
+    let animId = 0;
+
+    function viewportAspect() {
+      const r = mapViewport.getBoundingClientRect();
+      return (r.width || 1) / (r.height || 1);
+    }
+
+    function fullVw() {
+      return Math.max(MAP.w, MAP.h * viewportAspect());
+    }
+
+    function applyCamera() {
+      const vh = cam.vw / viewportAspect();
+      svg.setAttribute("viewBox",
+        `${cam.cx - cam.vw / 2} ${cam.cy - vh / 2} ${cam.vw} ${vh}`);
+    }
+
+    function clampCamera() {
+      cam.vw = Math.min(fullVw() * 1.15, Math.max(160, cam.vw));
+      cam.cx = Math.min(MAP.w, Math.max(0, cam.cx));
+      cam.cy = Math.min(MAP.h, Math.max(0, cam.cy));
+    }
+
+    function animateTo(target, duration = 550) {
+      cancelAnimationFrame(animId);
+      const from = { cx: cam.cx, cy: cam.cy, vw: cam.vw };
+      if (reducedMotion) duration = 0;
+      const start = performance.now();
+      const step = now => {
+        const t = duration ? Math.min(1, (now - start) / duration) : 1;
+        const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        cam.cx = from.cx + (target.cx - from.cx) * e;
+        cam.cy = from.cy + (target.cy - from.cy) * e;
+        cam.vw = from.vw + (target.vw - from.vw) * e;
+        applyCamera();
+        if (t < 1) animId = requestAnimationFrame(step);
+      };
+      animId = requestAnimationFrame(step);
+    }
+
+    function tableBounds(layout) {
+      let minX = layout.cx - layout.w / 2, maxX = layout.cx + layout.w / 2;
+      let minY = layout.cy - layout.h / 2, maxY = layout.cy + layout.h / 2;
+      layout.seats.forEach(s => {
+        minX = Math.min(minX, s.x - SEAT_W / 2); maxX = Math.max(maxX, s.x + SEAT_W / 2);
+        minY = Math.min(minY, s.y - SEAT_H / 2); maxY = Math.max(maxY, s.y + SEAT_H / 2);
+      });
+      return { minX, maxX, minY, maxY };
+    }
+
+    function focusTable(tableNumber) {
+      const layout = tableLayout.find(t => t.table === Number(tableNumber));
+      if (!layout) return;
+      const b = tableBounds(layout);
+      const pad = 34;
+      const w = b.maxX - b.minX + pad * 2;
+      const h = b.maxY - b.minY + pad * 2;
+      cam.full = false;
+      animateTo({
+        cx: (b.minX + b.maxX) / 2,
+        cy: (b.minY + b.maxY) / 2,
+        vw: Math.max(160, w, h * viewportAspect())
+      });
+    }
+
+    function zoomMap(factor) {
+      cam.full = false;
+      const vw = Math.min(fullVw() * 1.15, Math.max(160, cam.vw * factor));
+      animateTo({ cx: cam.cx, cy: cam.cy, vw }, 220);
+    }
+
+    function resetMap() {
+      cam.full = true;
+      animateTo({ cx: MAP.w / 2, cy: MAP.h / 2, vw: fullVw() });
+    }
+
+    function zoomAt(newVw, px, py) {
+      const r = mapViewport.getBoundingClientRect();
+      const a = r.width / r.height;
+      const fx = (px - r.left) / r.width, fy = (py - r.top) / r.height;
+      const oldVw = cam.vw;
+      const wx = cam.cx - oldVw / 2 + fx * oldVw;
+      const wy = cam.cy - oldVw / a / 2 + fy * (oldVw / a);
+      cam.vw = newVw;
+      clampCamera();
+      cam.cx = wx - fx * cam.vw + cam.vw / 2;
+      cam.cy = wy - fy * (cam.vw / a) + cam.vw / a / 2;
+      clampCamera();
+      applyCamera();
+    }
+
+    /* ---------- Rendering ---------- */
+    function renderMap() {
+      svg.replaceChildren();
+
+      const defs = createSvgElement("defs");
+      const pattern = createSvgElement("pattern", {
+        id: "gridPattern", width: 20, height: 20, patternUnits: "userSpaceOnUse"
+      });
+      pattern.appendChild(createSvgElement("path", {
+        d: "M20 0H0V20", fill: "none", stroke: "#e6e2d6", "stroke-width": 1
+      }));
+      defs.appendChild(pattern);
+      svg.appendChild(defs);
+
+      svg.appendChild(createSvgElement("rect", { x: -1500, y: -1500, width: 4100, height: 4000, fill: "#f7f5ee" }));
+      svg.appendChild(createSvgElement("rect", { x: -1500, y: -1500, width: 4100, height: 4000, fill: "url(#gridPattern)" }));
+
+      const mapGroup = createSvgElement("g", { id: "mapGroup" });
+      svg.appendChild(mapGroup);
+
+      function addLabel(x, y, text, size, bold, extra = {}) {
+        const t = createSvgElement("text", {
+          x, y, "text-anchor": "middle", "dominant-baseline": "central", ...extra
+        });
+        t.setAttribute("style", `font-size:${size}px;${bold ? "font-weight:bold;" : ""}`);
+        t.textContent = text;
+        mapGroup.appendChild(t);
+        return t;
+      }
+
+      function addRect(x, y, w, h, rx, fill, stroke, label, size, labelY) {
+        mapGroup.appendChild(createSvgElement("rect", {
+          x, y, width: w, height: h, rx, fill, stroke, "stroke-width": 2
+        }));
+        addLabel(x + w / 2, labelY ?? y + h / 2, label, size, true);
+      }
+
+      function addEllipse(cx, cy, rx, ry, fill, stroke, label, size, bold) {
+        mapGroup.appendChild(createSvgElement("ellipse", {
+          cx, cy, rx, ry, fill, stroke, "stroke-width": 2
+        }));
+        addLabel(cx, cy, label, size, bold);
+      }
+
+      // Areas, positioned from the floor-plan image.
+      addRect(66, 27, 228, 55, 12, "#dfe0f5", "#b9bce0", "LED WALL", 22);
+      addRect(706, 27, 229, 55, 12, "#dfe0f5", "#b9bce0", "LED WALL", 22);
+      addRect(322, 27, 359, 105, 12, "#fbe6c8", "#f0c58a", "Stage Backdrop", 26, 80);
+      addEllipse(500, 114, 52, 18, "#f8d6d4", "#e9a9a6", "COUCH", 14, false);
+      addEllipse(260, 125, 42, 34, "#d9efdd", "#a8d5b0", "Gift Tree", 13, false);
+      addEllipse(734, 129, 41, 33, "#f9d9df", "#eaa6b4", "Cake table", 12, false);
+      addRect(339, 261, 325, 321, 10, "#f9dccd", "#e8b69c", "Dance Floor", 28);
+      addRect(66, 745, 169, 240, 8, "#f9d4d4", "#e89a9a", "Entrance Tunnel", 16, 764);
+      addEllipse(893, 877, 181, 153, "#f9d4d4", "#e89a9a", "Bonfire area", 28, true);
+
+      tableLayout.forEach(layout => {
+        const tableGuests = getGuestsAtTable(layout.table);
+        const g = createSvgElement("g", { class: "table-group", "data-table": layout.table });
+
+        if (selectedTable === layout.table) {
+          const bb = tableBounds(layout);
+          const op = 9;
+          g.appendChild(createSvgElement("rect", {
+            x: bb.minX - op, y: bb.minY - op,
+            width: bb.maxX - bb.minX + op * 2, height: bb.maxY - bb.minY + op * 2,
+            rx: 24, class: "table-outline"
+          }));
+        }
+        g.appendChild(createSvgElement("rect", {
+          x: layout.cx - layout.w / 2, y: layout.cy - layout.h / 2,
+          width: layout.w, height: layout.h, rx: 12,
+          class: `table-shape${selectedTable === layout.table ? " selected" : ""}`
+        }));
+
+        // Title and "x of y" counter, laid out like the plan.
+        const vertical = layout.rotate !== 0;
+        const side = layout.rotate === -90 ? -1 : 1;
+        const tx = vertical ? layout.cx + side * 10 : layout.cx;
+        const ty = vertical ? layout.cy : layout.cy - 15;
+        const cx2 = vertical ? layout.cx - side * 16 : layout.cx;
+        const cy2 = vertical ? layout.cy : layout.cy + 11;
+        const rot = (x, y) => vertical ? `rotate(${layout.rotate} ${x} ${y})` : "";
+
+        const title = createSvgElement("text", {
+          x: tx, y: ty, "text-anchor": "middle", "dominant-baseline": "central",
+          transform: rot(tx, ty)
+        });
+        title.setAttribute("style", `font-size:${layout.fs}px;font-weight:bold;`);
+        title.textContent = layout.label;
+        g.appendChild(title);
+
+        const count = createSvgElement("text", {
+          x: cx2, y: cy2, "text-anchor": "middle", "dominant-baseline": "central",
+          transform: rot(cx2, cy2)
+        });
+        count.setAttribute("style", "font-size:17px;");
+        count.textContent = `${tableGuests.length} of ${layout.capacity}`;
+        g.appendChild(count);
+
+        // Table tap target (seats sit above it and handle their own taps).
+        const hit = createSvgElement("rect", {
+          x: layout.cx - layout.w / 2 - 10, y: layout.cy - layout.h / 2 - 10,
+          width: layout.w + 20, height: layout.h + 20, rx: 18, class: "table-hit"
+        });
+        hit.addEventListener("click", () => { if (!moved) showTable(layout.table); });
+        g.appendChild(hit);
+
+        layout.seats.forEach(pos => {
+          const guest = tableGuests.find(item => Number(item.seat) === pos.n);
+          const tag = seatTags[`${layout.table}-${pos.n}`];
+          const isSearched = guest && selectedGuest && guest.name === selectedGuest.name;
+          const seatG = createSvgElement("g", {
+            class: `seat${guest ? "" : " vacant"}${tag ? " couple" : ""}${isSearched ? " selected searched" : ""}`,
+            tabindex: 0, role: "button",
+            "aria-label": guest
+              ? `${guest.name}, ${layout.label}, Seat ${pos.n}`
+              : `${layout.label}, Seat ${pos.n}`
+          });
+
+          if (isSearched) {
+            seatG.appendChild(createSvgElement("rect", {
+              x: pos.x - SEAT_W / 2 - 7, y: pos.y - SEAT_H / 2 - 7,
+              width: SEAT_W + 14, height: SEAT_H + 14, rx: 15, class: "seat-ring"
+            }));
+          }
+          seatG.appendChild(createSvgElement("rect", {
+            x: pos.x - SEAT_W / 2, y: pos.y - SEAT_H / 2, width: SEAT_W, height: SEAT_H, rx: 10
+          }));
+          const seatText = createSvgElement("text", { x: pos.x, y: pos.y });
+          seatText.textContent = tag || pos.n;
+          seatG.appendChild(seatText);
+
+          const activate = () => {
+            if (moved) return;
+            // Zoomed out, seats are too small to tap accurately: zoom to the table first.
+            if (cam.vw > MAP.w * 0.7) { showTable(layout.table); return; }
+            if (guest) showSeatPopup(guest);
+          };
+          seatG.addEventListener("click", event => { event.stopPropagation(); activate(); });
+          seatG.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); activate(); }
+          });
+          g.appendChild(seatG);
+        });
+
+        mapGroup.appendChild(g);
+      });
+    }
+
+    function showTable(tableNumber, options = {}) {
+      selectedTable = Number(tableNumber);
+      renderMap();
+      focusTable(tableNumber);
+      if (options.popup !== false) showTablePopup(tableNumber);
+    }
+
+    function showTablePopup(tableNumber) {
+      const layout = tableLayout.find(t => t.table === Number(tableNumber));
+      document.getElementById("tablePopupTitle").textContent = layout ? layout.label : `Table ${tableNumber}`;
+      const list = document.getElementById("tablePopupList");
+      list.innerHTML = "";
+      const tableGuests = getGuestsAtTable(tableNumber);
+      if (!tableGuests.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "No guest assignments have been added for this table yet.";
+        list.appendChild(empty);
+      }
+      tableGuests.forEach(guest => {
+        const row = document.createElement("div");
+        if (selectedGuest && guest.name === selectedGuest.name) row.className = "mine";
+        const seat = document.createElement("b");
+        seat.textContent = `Seat ${guest.seat}`;
+        const name = document.createElement("span");
+        name.textContent = guest.name;
+        row.append(seat, name);
+        list.appendChild(row);
+      });
+      tablePopup.classList.add("show");
+      const card = tablePopup.querySelector(".popup-card");
+      card.scrollTop = 0;
+    }
+
+    function closeTablePopup() { tablePopup.classList.remove("show"); }
+
+    function focusSeat(guest) {
+      const layout = tableLayout.find(t => t.table === Number(guest.table));
+      const pos = layout && layout.seats.find(x => x.n === Number(guest.seat));
+      if (!pos) return;
+      selectedTable = layout.table;
+      renderMap();
+      cam.full = false;
+      animateTo({ cx: pos.x, cy: pos.y, vw: Math.max(160, 200, 0) });
+    }
+
+    function showSeatPopup(guest) {
+      document.getElementById("popupName").textContent = guest.name;
+      document.getElementById("popupTable").textContent = guest.table;
+      document.getElementById("popupSeat").textContent = guest.seat;
+      seatPopup.classList.add("show");
+    }
+
+    function closeSeatPopup() {
+      seatPopup.classList.remove("show");
+    }
+
+    function chooseGuest(guest) {
+      selectedGuest = guest;
+      searchInput.value = guest.name;
+      suggestionsBox.classList.remove("open");
+      searchInput.setAttribute("aria-expanded", "false");
+      searchInput.blur();
+
+      const layout = tableLayout.find(t => t.table === Number(guest.table));
+      const isVip = layout && /^VIP/.test(layout.label);
+      document.getElementById("resultName").textContent = guest.name;
+      document.getElementById("resultTableLabel").textContent = isVip ? "VIP TABLE" : "TABLE";
+      document.getElementById("resultTable").textContent = guest.table;
+      document.getElementById("resultSeat").textContent = guest.seat;
+
+      heroTagline.textContent = "We’ve saved a special place for you.";
+      searchPanel.classList.add("is-hidden");
+      resultPanel.classList.add("show");
+      mapCard.classList.add("show");
+
+      // Focus the map on the guest's table and highlight their seat.
+      showTable(guest.table, { popup: false });
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    }
+
+    function showSuggestions(query) {
+      suggestionsBox.innerHTML = "";
+
+      if (!query.trim()) {
+        suggestionsBox.classList.remove("open");
+        searchInput.setAttribute("aria-expanded", "false");
+        return;
+      }
+
+      const matches = guests
+        .filter(guest => guest.name.toLowerCase().includes(query.toLowerCase()))
+        .slice(0, 8);
+
+      if (!matches.length) {
+        const empty = document.createElement("div");
+        empty.className = "no-results";
+        empty.textContent = "No guest found. Check the spelling or try another name.";
+        suggestionsBox.appendChild(empty);
+      } else {
+        matches.forEach(guest => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "suggestion";
+          button.setAttribute("role", "option");
+          button.textContent = `${guest.name} — Table ${guest.table}, Seat ${guest.seat}`;
+          button.addEventListener("click", () => chooseGuest(guest));
+          suggestionsBox.appendChild(button);
+        });
+      }
+
+      suggestionsBox.classList.add("open");
+      searchInput.setAttribute("aria-expanded", "true");
+    }
+
+    function clearSearch() {
+      selectedGuest = null;
+      selectedTable = null;
+      searchInput.value = "";
+      resultPanel.classList.remove("show");
+      mapCard.classList.remove("show");
+      suggestionsBox.classList.remove("open");
+      searchPanel.classList.remove("is-hidden");
+      heroTagline.textContent = "We’re so glad you’re celebrating with us.";
+      closeTablePopup();
+      renderMap();
+      cam.full = true; cam.cx = MAP.w / 2; cam.cy = MAP.h / 2;
+      window.scrollTo({ top: 0 });
+      searchInput.focus();
+    }
+
+    /* ---------- Events ---------- */
+    searchInput.addEventListener("input", event => {
+      showSuggestions(event.target.value);
+    });
+
+    searchInput.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        suggestionsBox.classList.remove("open");
+        searchInput.setAttribute("aria-expanded", "false");
+      }
+      if (event.key === "Enter") {
+        const firstSuggestion = suggestionsBox.querySelector(".suggestion");
+        if (firstSuggestion) firstSuggestion.click();
+      }
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".search-wrap")) {
+        suggestionsBox.classList.remove("open");
+        searchInput.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("showOnMapButton").addEventListener("click", () => {
+      if (!selectedGuest) return;
+      showTable(selectedGuest.table, { popup: false });
+      mapViewport.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    });
+
+    document.getElementById("resultTableBtn").addEventListener("click", () => {
+      if (!selectedGuest) return;
+      showTable(selectedGuest.table, { popup: false });
+      mapViewport.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    });
+
+    document.getElementById("resultSeatBtn").addEventListener("click", () => {
+      if (!selectedGuest) return;
+      focusSeat(selectedGuest);
+      mapViewport.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+    });
+
+    document.getElementById("closeTablePopupButton").addEventListener("click", closeTablePopup);
+    tablePopup.addEventListener("click", event => {
+      if (event.target === tablePopup) closeTablePopup();
+    });
+
+    document.getElementById("clearSearchButton").addEventListener("click", clearSearch);
+    document.getElementById("zoomInButton").addEventListener("click", () => zoomMap(1 / 1.35));
+    document.getElementById("zoomOutButton").addEventListener("click", () => zoomMap(1.35));
+    document.getElementById("resetMapButton").addEventListener("click", resetMap);
+    document.getElementById("closePopupButton").addEventListener("click", closeSeatPopup);
+
+    seatPopup.addEventListener("click", event => {
+      if (event.target === seatPopup) closeSeatPopup();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") { closeSeatPopup(); closeTablePopup(); }
+    });
+
+    // Drag to pan and pinch to zoom. Taps are told apart from drags with a small threshold.
+    const pointers = new Map();
+    let drag = null;
+    let pinch = null;
+    let moved = false;
+
+    mapViewport.addEventListener("pointerdown", event => {
+      cancelAnimationFrame(animId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) {
+        moved = false;
+        drag = { x: event.clientX, y: event.clientY, cx: cam.cx, cy: cam.cy };
+      } else if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, vw: cam.vw };
+        moved = true;
+        drag = null;
+      }
+    });
+
+    mapViewport.addEventListener("pointermove", event => {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+      if (pinch && pointers.size >= 2) {
+        const [a, b] = [...pointers.values()];
+        const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        cam.full = false;
+        zoomAt(pinch.vw * pinch.d / d, (a.x + b.x) / 2, (a.y + b.y) / 2);
+        return;
+      }
+
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!moved && Math.hypot(dx, dy) > 6) {
+        moved = true;
+        try { mapViewport.setPointerCapture(event.pointerId); } catch (e) {}
+      }
+      if (moved) {
+        const k = cam.vw / mapViewport.getBoundingClientRect().width;
+        cam.full = false;
+        cam.cx = drag.cx - dx * k;
+        cam.cy = drag.cy - dy * k;
+        clampCamera();
+        applyCamera();
+      }
+    });
+
+    function endPointer(event) {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (pointers.size === 1) {
+        const [p] = [...pointers.values()];
+        drag = { x: p.x, y: p.y, cx: cam.cx, cy: cam.cy };
+      } else if (pointers.size === 0) {
+        drag = null;
+      }
+    }
+    mapViewport.addEventListener("pointerup", endPointer);
+    mapViewport.addEventListener("pointercancel", endPointer);
+
+    // Keep the map fitted when the screen size or orientation changes.
+    new ResizeObserver(() => {
+      if (cam.full) cam.vw = fullVw();
+      applyCamera();
+    }).observe(mapViewport);
+
+    // Initial render.
+    renderMap();
+    cam.vw = fullVw();
+    applyCamera();
+  </script>
+</body>
+</html>
+  
