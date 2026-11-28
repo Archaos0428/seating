@@ -1,1 +1,1 @@
-# seatingw
+# seating
