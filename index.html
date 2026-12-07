@@ -565,6 +565,25 @@
       .result .btn { padding: 10px 12px; }
       .result .action-row .btn { flex: 0 1 auto; }
     }
+
+    /* ===== Map frame fits the floor plan; hold-to-move ===== */
+    .result .map-viewport {
+      height: auto;
+      min-height: 0;
+      max-height: 82vh;
+      aspect-ratio: 1076 / 976;   /* same shape as the floor plan, so there is no empty space */
+      touch-action: pan-y;        /* a normal swipe scrolls the page; moving the map needs a press-and-hold */
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    .result .map-svg { touch-action: pan-y; }
+    .result .map-viewport.holding {
+      cursor: grabbing;
+      outline: 3px solid var(--green);
+      outline-offset: -3px;
+    }
+    .result { scroll-margin-top: 12px; }
+    .map-hint + .map-hint { margin-top: -6px; }
     @media (max-width: 520px) {
       .map-viewport { height: 68vh; height: 68dvh; min-height: 360px; }
       .action-row .btn { flex: 1 1 100%; }
@@ -641,6 +660,7 @@
         </div>
 
         <p class="map-hint">Tap a table to zoom in and see its guests.</p>
+        <p class="map-hint">To move the map, press and hold it, then drag.</p>
 
         <div class="action-row">
           <button class="btn" id="clearSearchButton">Search another guest</button>
@@ -703,13 +723,12 @@
       { name: "Marvin Escobar", table: 1, seat: 10 },
       { name: "Jannie Escobar", table: 1, seat: 11 },
       { name: "Joash Paunil", table: 1, seat: 12 },
-      { name: "Ma. Liza Castillo", table: 1, seat: 13 },
+      { name: "Ma.Liza Castillo", table: 1, seat: 13 },
       { name: "Ruperto Villola", table: 1, seat: 14 },
-
       // VIP Table 2
       { name: "Mar Escobar", table: 2, seat: 1 },
       { name: "Mike Escobar", table: 2, seat: 2 },
-      { name: "Benjamin Escobar Jr.", table: 2, seat: 3 },
+      { name: "Bejamin Escobar Jr.", table: 2, seat: 3 },
       { name: "Mike Lim", table: 2, seat: 4 },
       { name: "Marifi Morillo", table: 2, seat: 5 },
       { name: "Marivic Marty", table: 2, seat: 6 },
@@ -717,7 +736,6 @@
       { name: "Mikayla Faith Lim", table: 2, seat: 8 },
       { name: "Marilou Juntila", table: 2, seat: 9 },
       { name: "Lorena Joson", table: 2, seat: 10 },
-
       // VIP Table 3
       { name: "Aniceta Suarez", table: 3, seat: 1 },
       { name: "Jovita Tariga", table: 3, seat: 2 },
@@ -729,7 +747,6 @@
       { name: "Kaycee Viloria", table: 3, seat: 8 },
       { name: "Ejay Salimbay", table: 3, seat: 9 },
       { name: "Laurito Salimbay", table: 3, seat: 10 },
-
       // Table 4
       { name: "Monica Mancilla", table: 4, seat: 1 },
       { name: "Calliah Mady Mancilla", table: 4, seat: 2 },
@@ -744,8 +761,6 @@
       { name: "John Paul Aranas", table: 4, seat: 11 },
       { name: "Jan Marvin Escobar", table: 4, seat: 12 },
       { name: "Joshua Borilla", table: 4, seat: 13 },
-      // Table 4, Seat 14 is intentionally left vacant.
-
       // Table 5
       { name: "Apple Jane Suarez", table: 5, seat: 1 },
       { name: "Sherie De Guzman", table: 5, seat: 2 },
@@ -761,7 +776,6 @@
       { name: "Airish Ann Suarez", table: 5, seat: 12 },
       { name: "Arwenjay Suarez", table: 5, seat: 13 },
       { name: "Alwyn Bagatsolon", table: 5, seat: 14 },
-
       // Table 6
       { name: "Xyza Nhyl", table: 6, seat: 1 },
       { name: "Noelithz Escobar", table: 6, seat: 2 },
@@ -773,7 +787,6 @@
       { name: "Miracle Napat", table: 6, seat: 8 },
       { name: "NL Babes Escobar", table: 6, seat: 9 },
       { name: "Deborah Mae Buenafe", table: 6, seat: 10 },
-
       // Table 7
       { name: "Princess Alumisin", table: 7, seat: 1 },
       { name: "Glaze Lyne Abonalla", table: 7, seat: 2 },
@@ -804,14 +817,14 @@
       { table: 2, label: "VIP Table 2", cx: 237, cy: 555, w: 84, h: 196, capacity: 10, rotate: -90, fs: 20,
         seats: [
           ...[1, 2, 3, 4].map((n, i) => ({ n, x: 288, y: [497, 536, 576, 615][i] })),
-          ...[9, 8, 7, 6].map((n, i) => ({ n, x: 186, y: [496, 535, 575, 614][i] })),
-          { n: 5, x: 237, y: 449 }, { n: 10, x: 237, y: 661 }
+          ...[5, 6, 7, 8].map((n, i) => ({ n, x: 186, y: [496, 535, 575, 614][i] })),
+          { n: 9, x: 237, y: 449 }, { n: 10, x: 237, y: 661 }
         ] },
       { table: 3, label: "VIP Table 3", cx: 759, cy: 555, w: 84, h: 196, capacity: 10, rotate: 90, fs: 20,
         seats: [
           ...[1, 2, 3, 4].map((n, i) => ({ n, x: 810, y: [496, 536, 575, 615][i] })),
-          ...[9, 8, 7, 6].map((n, i) => ({ n, x: 708, y: [496, 535, 575, 614][i] })),
-          { n: 5, x: 759, y: 449 }, { n: 10, x: 759, y: 661 }
+          ...[5, 6, 7, 8].map((n, i) => ({ n, x: 708, y: [496, 535, 575, 614][i] })),
+          { n: 9, x: 759, y: 449 }, { n: 10, x: 759, y: 661 }
         ] },
       { table: 4, label: "Table 4", cx: 83, cy: 428, w: 87, h: 276, capacity: 14, rotate: -90, fs: 28,
         seats: [
@@ -890,15 +903,29 @@
         `${cam.cx - cam.vw / 2} ${cam.cy - vh / 2} ${cam.vw} ${vh}`);
     }
 
+    // Keeps the view inside the floor plan. At the full layout (the smallest allowed size)
+    // the map is centred and locked; zoomed in, it can never slide past the plan's edges.
+    function clampValues(c) {
+      const a = viewportAspect();
+      const vw = Math.min(fullVw(), Math.max(160, c.vw));
+      const vh = vw / a;
+      const cx = vw >= MAP.w ? MAP.w / 2 : Math.min(MAP.w - vw / 2, Math.max(vw / 2, c.cx));
+      const cy = vh >= MAP.h ? MAP.h / 2 : Math.min(MAP.h - vh / 2, Math.max(vh / 2, c.cy));
+      return { cx, cy, vw };
+    }
+
     function clampCamera() {
-      cam.vw = Math.min(fullVw() * 1.15, Math.max(160, cam.vw));
-      cam.cx = Math.min(MAP.w, Math.max(0, cam.cx));
-      cam.cy = Math.min(MAP.h, Math.max(0, cam.cy));
+      Object.assign(cam, clampValues(cam));
+    }
+
+    function atFullLayout() {
+      return cam.vw >= fullVw() - 0.5;
     }
 
     function animateTo(target, duration = 550) {
       cancelAnimationFrame(animId);
       const from = { cx: cam.cx, cy: cam.cy, vw: cam.vw };
+      target = clampValues(target);
       if (reducedMotion) duration = 0;
       const start = performance.now();
       const step = now => {
@@ -907,6 +934,7 @@
         cam.cx = from.cx + (target.cx - from.cx) * e;
         cam.cy = from.cy + (target.cy - from.cy) * e;
         cam.vw = from.vw + (target.vw - from.vw) * e;
+        clampCamera();
         applyCamera();
         if (t < 1) animId = requestAnimationFrame(step);
       };
@@ -939,9 +967,9 @@
     }
 
     function zoomMap(factor) {
-      cam.full = false;
-      const vw = Math.min(fullVw() * 1.15, Math.max(160, cam.vw * factor));
-      animateTo({ cx: cam.cx, cy: cam.cy, vw }, 220);
+      const target = clampValues({ cx: cam.cx, cy: cam.cy, vw: cam.vw * factor });
+      cam.full = target.vw >= fullVw() - 0.5;
+      animateTo(target, 220);
     }
 
     function resetMap() {
@@ -978,8 +1006,8 @@
       defs.appendChild(pattern);
       svg.appendChild(defs);
 
-      svg.appendChild(createSvgElement("rect", { x: -1500, y: -1500, width: 4100, height: 4000, fill: "#f7f5ee" }));
-      svg.appendChild(createSvgElement("rect", { x: -1500, y: -1500, width: 4100, height: 4000, fill: "url(#gridPattern)" }));
+      svg.appendChild(createSvgElement("rect", { x: -400, y: -400, width: 1876, height: 1776, fill: "#f7f5ee" }));
+      svg.appendChild(createSvgElement("rect", { x: -400, y: -400, width: 1876, height: 1776, fill: "url(#gridPattern)" }));
 
       const mapGroup = createSvgElement("g", { id: "mapGroup" });
       svg.appendChild(mapGroup);
@@ -1191,7 +1219,12 @@
 
       // Focus the map on the guest's table and highlight their seat.
       showTable(guest.table, { popup: false });
-      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+      scrollToCard();
+      setTimeout(scrollToCard, 350);   // once the on-screen keyboard has closed
+    }
+
+    function scrollToCard() {
+      resultPanel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     }
 
     function showSuggestions(query) {
@@ -1270,19 +1303,19 @@
     document.getElementById("showOnMapButton").addEventListener("click", () => {
       if (!selectedGuest) return;
       showTable(selectedGuest.table, { popup: false });
-      mapViewport.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      scrollToCard();
     });
 
     document.getElementById("resultTableBtn").addEventListener("click", () => {
       if (!selectedGuest) return;
       showTable(selectedGuest.table, { popup: false });
-      mapViewport.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      scrollToCard();
     });
 
     document.getElementById("resultSeatBtn").addEventListener("click", () => {
       if (!selectedGuest) return;
       focusSeat(selectedGuest);
-      mapViewport.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
+      scrollToCard();
     });
 
     document.getElementById("closeTablePopupButton").addEventListener("click", closeTablePopup);
@@ -1304,39 +1337,54 @@
       if (event.key === "Escape") { closeSeatPopup(); closeTablePopup(); }
     });
 
-    // Drag to pan and pinch to zoom. Taps are told apart from drags with a small threshold.
-    const pointers = new Map();
-    let drag = null;
-    let pinch = null;
+    // Hold-to-move. On a touch screen the map only moves after the finger has been pressed
+    // and held for a moment, so an ordinary swipe still scrolls the page. With a mouse,
+    // pressing the button counts as the hold. Pinch zoom is off: use the + and - buttons.
+    const HOLD_MS = 350;
+    let holdTimer = 0;
+    let holding = false;
     let moved = false;
+    let drag = null;
+    let activePointer = null;
+    let lastPoint = { x: 0, y: 0 };
+
+    function setHolding(on) {
+      holding = on;
+      mapViewport.classList.toggle("holding", on);
+    }
 
     mapViewport.addEventListener("pointerdown", event => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
       cancelAnimationFrame(animId);
-      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      if (pointers.size === 1) {
-        moved = false;
-        drag = { x: event.clientX, y: event.clientY, cx: cam.cx, cy: cam.cy };
-      } else if (pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, vw: cam.vw };
-        moved = true;
-        drag = null;
+      clearTimeout(holdTimer);
+      moved = false;
+      activePointer = event.pointerId;
+      lastPoint = { x: event.clientX, y: event.clientY };
+      drag = { x: event.clientX, y: event.clientY, cx: cam.cx, cy: cam.cy };
+
+      if (event.pointerType === "mouse") {
+        if (!atFullLayout()) setHolding(true);
+      } else {
+        holdTimer = setTimeout(() => {
+          if (atFullLayout()) return;   // the full layout is locked in place
+          setHolding(true);
+          moved = true;   // a long press must not count as a tap on a table
+          drag = { x: lastPoint.x, y: lastPoint.y, cx: cam.cx, cy: cam.cy };
+          if (navigator.vibrate) { try { navigator.vibrate(15); } catch (e) {} }
+        }, HOLD_MS);
       }
     });
 
     mapViewport.addEventListener("pointermove", event => {
-      if (!pointers.has(event.pointerId)) return;
-      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (event.pointerId !== activePointer || !drag) return;
+      lastPoint = { x: event.clientX, y: event.clientY };
 
-      if (pinch && pointers.size >= 2) {
-        const [a, b] = [...pointers.values()];
-        const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-        cam.full = false;
-        zoomAt(pinch.vw * pinch.d / d, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      if (!holding) {
+        // Finger moved before the hold finished: the person is scrolling the page.
+        if (Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 10) clearTimeout(holdTimer);
         return;
       }
 
-      if (!drag) return;
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
       if (!moved && Math.hypot(dx, dy) > 6) {
@@ -1353,22 +1401,26 @@
       }
     });
 
+    // Once the hold is active, stop the browser from scrolling the page under the finger.
+    mapViewport.addEventListener("touchmove", event => {
+      if (holding && event.cancelable) event.preventDefault();
+    }, { passive: false });
+
     function endPointer(event) {
-      pointers.delete(event.pointerId);
-      if (pointers.size < 2) pinch = null;
-      if (pointers.size === 1) {
-        const [p] = [...pointers.values()];
-        drag = { x: p.x, y: p.y, cx: cam.cx, cy: cam.cy };
-      } else if (pointers.size === 0) {
-        drag = null;
-      }
+      if (event.pointerId !== activePointer) return;
+      clearTimeout(holdTimer);
+      setHolding(false);
+      drag = null;
+      activePointer = null;
     }
     mapViewport.addEventListener("pointerup", endPointer);
     mapViewport.addEventListener("pointercancel", endPointer);
+    mapViewport.addEventListener("contextmenu", event => event.preventDefault());
 
     // Keep the map fitted when the screen size or orientation changes.
     new ResizeObserver(() => {
       if (cam.full) cam.vw = fullVw();
+      clampCamera();
       applyCamera();
     }).observe(mapViewport);
 
